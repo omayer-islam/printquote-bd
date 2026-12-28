@@ -138,10 +138,10 @@ Added in both the Figma file (page `02 Hi-Fi Desktop`, frame **New Features — 
 
 ## 11. Version 4 — real print-shop knowledge
 
-Added from my own printing experience, in both the Figma file (page `02 Hi-Fi Desktop`, frame **New Features — v4**) and the web app:
+Added from my own printing experience to the web app (live at https://omayer-islam.github.io/printquote-bd/). The matching Figma frame (**New Features — v4**, page `02 Hi-Fi Desktop`) is designed and ready in `docs/figma-v4-script.js`, pending the Figma Starter plan MCP allowance reset:
 
 - **15 products + "What we print" catalog** — books, notebooks/khata, bill/invoice books, cloth banners and carton boxes joined the calculator; the full range (paper products, large format, packaging, corporate & ID) is listed in a tappable catalog
 - **Real banner pricing** — PVC banner ৳17/sq ft, cloth banner ৳10/sq ft, varying a little with demand; the effective per-sq-ft price after bulk discount is shown, because unit price falls as quantity rises
 - **Paper variants** — Offset/Plain, Art Paper, Glossy, Art Card, Solid/Board, and GSM thickness 80/100/120/150/250/300, each affecting cost
 - **CMYK colour costing** — 1/2/3/4 colour options with different multipliers and Cyan/Magenta/Yellow/Black ink dots visualised
-- **Machines & process section** — commercial/offset, digital and laser machines with illustrations, and the real workflow: design ready → plate making → plate to press (chhapakhana) → ink mixing per colour palette → printing → finishing & delivery
+- **Machines & process section** — real machine photos: heat press (ribbon + T-shirt print), digital colour machine (colour print + exact colour proof), four-colour CMYK offset, and 1 & 2 colour offset; also ID card printer, key-ring machine and mug heat press. Real workflow: design ready → plate making → plate to press (chhapakhana) → ink mixing per colour palette → printing → finishing & delivery
