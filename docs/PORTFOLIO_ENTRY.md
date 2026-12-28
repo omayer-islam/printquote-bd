@@ -7,10 +7,10 @@
 **Tags:** Figma, HTML, CSS, JavaScript, GitHub
 
 **Short description (card):**
-A smart quotation and order-management web app for print shops in Bangladesh — designed in Figma from my real experience at Herar Juty Printers, then built with HTML, CSS and JavaScript. Instant pricing for 10 print products, automatic bulk discounts, a live size preview, and a full order pipeline from Draft to Delivered.
+A smart quotation and order-management web app for print shops in Bangladesh — designed in Figma from my real experience at Herar Juty Printers, then built with HTML, CSS and JavaScript. Instant pricing for 15 print products, automatic bulk discounts, a live size preview, and a full order pipeline from Draft to Delivered.
 
 **Long description (project page):**
-Working in a print shop, I saw quotations calculated by hand every day — slow, inconsistent, and impossible to track. PrintQuote BD solves this with one consistent pricing engine: posters, banners, ID cards, calendars, diaries, stickers, shopping bags, packaging boxes, business cards and flyers, priced by size, quantity, material, colour and finishing, with automatic bulk discounts and urgent-delivery options. Saved quotations move through a Draft → Sent → Approved → In Production → Delivered pipeline, with search, status filters, CSV export, and print-ready PDF summaries. I designed the full experience in Figma — user flow, wireframes, design system, hi-fi desktop/mobile screens and an interactive prototype — then implemented it 1:1 in vanilla HTML, CSS and JavaScript with localStorage, so it deploys free on GitHub Pages.
+Working in a print shop, I saw quotations calculated by hand every day — slow, inconsistent, and impossible to track. PrintQuote BD solves this with one consistent pricing engine: books, notebooks, calendars, stickers, ID cards, visiting cards, diaries, PVC and cloth banners (৳17 and ৳10 per sq ft), packaging, bill books and more, priced by size, quantity, paper type and GSM, CMYK colour count and finishing, with automatic bulk discounts and urgent-delivery options. Saved quotations move through a Draft → Sent → Approved → In Production → Delivered pipeline, with search, status filters, CSV export, and print-ready PDF summaries. I designed the full experience in Figma — user flow, wireframes, design system, hi-fi desktop/mobile screens and an interactive prototype — then implemented it 1:1 in vanilla HTML, CSS and JavaScript with localStorage, so it deploys free on GitHub Pages.
 
 **Buttons:** [View Figma Case Study](https://www.figma.com/design/4N6ZeowjyuCBHpxoplJg7R) · View on GitHub · Live Demo
 
@@ -30,18 +30,19 @@ At Herar Juty Printers, quotations for posters, banners, ID cards, calendars and
 
 So I designed and built **PrintQuote BD**: a smart printing cost estimator and order manager.
 
-✅ Instant pricing for 10 print products
+✅ Instant pricing for 15 print products
 ✅ Automatic bulk discounts + finishing options
 ✅ Live size preview and print-ready quotation
 ✅ Order pipeline: Draft → Sent → Approved → In Production → Delivered
 
 Designed in Figma (user flow, wireframes, design system, prototype) and built with HTML, CSS & JavaScript.
 
-GitHub: [your repo link]
+GitHub: https://github.com/omayer-islam/printquote-bd
+Live demo: https://omayer-islam.github.io/printquote-bd/
 Figma: https://www.figma.com/design/4N6ZeowjyuCBHpxoplJg7R
 
 #UIUXDesign #Figma #WebDevelopment #JavaScript #ProductThinking #Bangladesh
 
 ## CV line
 
-**PrintQuote BD (Figma, HTML, CSS, JavaScript)** — Designed and built a smart printing cost estimator and order-management web app for Bangladeshi print shops, with a 10-product pricing engine, bulk-discount logic, quotation tracking pipeline, and CSV/PDF export. Deployed on GitHub Pages.
+**PrintQuote BD (Figma, HTML, CSS, JavaScript)** — Designed and built a smart printing cost estimator and order-management web app for Bangladeshi print shops, with a 15-product pricing engine (paper/GSM variants, CMYK colour costing, real banner rates), bulk-discount logic, quotation tracking pipeline, and CSV/PDF export. Deployed on GitHub Pages.

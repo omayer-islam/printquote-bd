@@ -17,7 +17,9 @@
       <span>PrintQuote <strong>BD</strong></span>
     </a>
     <nav class="nav">
+      <a href="#catalog">What We Print</a>
       <a href="#calculator">Calculator</a>
+      <a href="#machines">Machines &amp; Process</a>
       <a href="#dashboard">Dashboard</a>
       <a href="#quotes">Quotations</a>
       <a href="#rates">Rate Card</a>
@@ -32,11 +34,72 @@
       <p class="eyebrow">Printing &nbsp;•&nbsp; Packaging &nbsp;•&nbsp; Brand Design</p>
       <h1>Print cost, calculated<br />in <span class="accent">seconds.</span></h1>
       <p class="hero-sub">
-        Posters, banners, ID cards, calendars, packaging and more — pick a product,
-        set size and quantity, and get a professional quotation you can save,
-        track and print for your client.
+        Books, notebooks, calendars, stickers, ID cards, visiting cards, diaries,
+        banners, packaging — if it can be printed, we print it. Pick a product,
+        choose paper and colours, and get a professional quotation in seconds.
       </p>
       <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+
+    <!-- WHAT WE PRINT -->
+    <section id="catalog" class="card">
+      <h2>What we print</h2>
+      <p class="hint">Everything printable on paper — and beyond. Tap any item to price it instantly in the calculator. Banner rates: PVC ৳17/sq ft · Cloth ৳10/sq ft (rates vary a little with demand, and the per-unit price falls as quantity rises).</p>
+      <div class="catalog-grid">
+        <div class="catalog-group">
+          <h3>Paper products</h3>
+          <div class="chips">
+            <button class="chip" data-product="book" type="button">Book</button>
+            <button class="chip" data-product="notebook" type="button">Notebook / Khata</button>
+            <button class="chip" data-product="diary" type="button">Diary</button>
+            <button class="chip" data-product="calendar" type="button">Wall Calendar</button>
+            <button class="chip" data-product="poster" type="button">Poster</button>
+            <button class="chip" data-product="flyer" type="button">Flyer / Leaflet</button>
+            <button class="chip" data-product="billbook" type="button">Bill / Invoice Book</button>
+            <span class="chip chip-static">Letterhead Pad</span>
+            <span class="chip chip-static">Envelope</span>
+            <span class="chip chip-static">Invitation Card</span>
+            <span class="chip chip-static">Certificate</span>
+            <span class="chip chip-static">Money Receipt</span>
+          </div>
+        </div>
+        <div class="catalog-group">
+          <h3>Large format</h3>
+          <div class="chips">
+            <button class="chip" data-product="banner" type="button">PVC Banner · ৳17/sq ft</button>
+            <button class="chip" data-product="clothbanner" type="button">Cloth Banner · ৳10/sq ft</button>
+            <button class="chip" data-product="sticker" type="button">Sticker</button>
+            <button class="chip" data-product="poster" type="button">Poster</button>
+            <span class="chip chip-static">Billboard</span>
+            <span class="chip chip-static">Vinyl / Flex Print</span>
+            <span class="chip chip-static">Shop Signage</span>
+          </div>
+        </div>
+        <div class="catalog-group">
+          <h3>Packaging</h3>
+          <div class="chips">
+            <button class="chip" data-product="bag" type="button">Shopping Bag</button>
+            <button class="chip" data-product="box" type="button">Packaging Box</button>
+            <button class="chip" data-product="carton" type="button">Carton Box</button>
+            <button class="chip" data-product="sticker" type="button">Product Label</button>
+            <span class="chip chip-static">Hang Tag</span>
+            <span class="chip chip-static">Wrapper / Sleeve</span>
+          </div>
+        </div>
+        <div class="catalog-group">
+          <h3>Corporate &amp; ID</h3>
+          <div class="chips">
+            <button class="chip" data-product="idcard" type="button">ID Card + Lanyard</button>
+            <button class="chip" data-product="bizcard" type="button">Visiting / Business Card</button>
+            <button class="chip" data-product="diary" type="button">Corporate Diary</button>
+            <button class="chip" data-product="calendar" type="button">Corporate Calendar</button>
+            <button class="chip" data-product="billbook" type="button">Invoice Book</button>
+            <span class="chip chip-static">File / Folder</span>
+            <span class="chip chip-static">Notepad</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- CALCULATOR -->
@@ -72,23 +135,33 @@
           </label>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2" id="paperRow">
           <label>
-            Material / paper
-            <select id="material">
-              <option value="1">Standard (included)</option>
-              <option value="1.25">Premium paper / board (+25%)</option>
-              <option value="1.5">Waterproof / PVC (+50%)</option>
-              <option value="0.85">Economy (-15%)</option>
-            </select>
+            Paper type
+            <select id="paperType"></select>
           </label>
           <label>
-            Colour
-            <select id="colour">
-              <option value="1">Full colour (CMYK)</option>
-              <option value="0.6">Black &amp; white (-40%)</option>
-            </select>
+            Paper thickness (GSM)
+            <select id="gsm"></select>
           </label>
+        </div>
+        <p class="hint" id="paperHint"></p>
+
+        <label>
+          Print colours
+          <select id="colourCount">
+            <option value="1">1 colour — single ink (e.g. black)</option>
+            <option value="2">2 colours</option>
+            <option value="3">3 colours</option>
+            <option value="4" selected>4 colours — full colour (CMYK)</option>
+          </select>
+        </label>
+        <div class="cmyk" id="cmykDots" aria-label="CMYK ink colours">
+          <span class="cmyk-dot dot-c" data-ink="C">C</span>
+          <span class="cmyk-dot dot-m" data-ink="M">M</span>
+          <span class="cmyk-dot dot-y" data-ink="Y">Y</span>
+          <span class="cmyk-dot dot-k" data-ink="K">K</span>
+          <span class="cmyk-label" id="cmykLabel">Cyan · Magenta · Yellow · Black</span>
         </div>
 
         <fieldset>
@@ -170,6 +243,40 @@
         </div>
         <p class="toast" id="toast" role="status" aria-live="polite"></p>
       </aside>
+    </section>
+
+
+    <!-- MACHINES & PROCESS -->
+    <section id="machines" class="card">
+      <h2>Machines &amp; how your print is made</h2>
+      <p class="hint">What I do: design it, plate it, print it, finish it — and what I sell is the finished product in your hand. These are the machines behind the work.</p>
+      <div class="machine-grid">
+        <article class="machine">
+          <img src="assets/machine-offset.svg" alt="Commercial offset printing machine illustration" loading="lazy" />
+          <h3>Commercial / Offset Machine</h3>
+          <p>The workhorse of the chhapakhana (press). A metal plate carries your design and transfers ink to paper at high speed — best value for books, calendars, packaging and large quantities.</p>
+        </article>
+        <article class="machine">
+          <img src="assets/machine-digital.svg" alt="Digital printing machine illustration" loading="lazy" />
+          <h3>Digital Printing Machine</h3>
+          <p>Prints straight from the computer file — no plate needed. Perfect for short runs, urgent jobs, ID cards, stickers and personalised prints.</p>
+        </article>
+        <article class="machine">
+          <img src="assets/machine-laser.svg" alt="Laser printing machine illustration" loading="lazy" />
+          <h3>Laser Printing Machine</h3>
+          <p>Sharp text and clean lines for documents, bill books, certificates and office printing — fast, crisp and economical in black or colour.</p>
+        </article>
+      </div>
+
+      <h3 class="chart-title">From design to delivery</h3>
+      <ol class="process">
+        <li><b>1. Design ready</b><span>Your artwork is designed and checked (size, bleed, CMYK colours).</span></li>
+        <li><b>2. Plate making</b><span>The design is exposed onto a printing plate — one plate per colour.</span></li>
+        <li><b>3. Plate to press</b><span>The plate goes to the chhapakhana and is fitted on the machine.</span></li>
+        <li><b>4. Ink mixing</b><span>Inks are mixed to match your colour palette (Cyan, Magenta, Yellow, Black).</span></li>
+        <li><b>5. Printing</b><span>Paper runs through the machine and your job is printed sheet by sheet.</span></li>
+        <li><b>6. Finishing &amp; delivery</b><span>Cutting, lamination, binding and packing — then delivery to you.</span></li>
+      </ol>
     </section>
 
     <!-- DASHBOARD -->

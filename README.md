@@ -18,7 +18,12 @@ PrintQuote BD turns my real printing experience into a product: one calculator w
 
 ## Features
 
-- **10 print products** — Poster, PVC Banner, ID Card + Lanyard, Wall Calendar, Diary, Sticker, Shopping Bag, Packaging Box, Business Card, Flyer
+- **15 print products** — Book, Notebook/Khata, Diary, Wall Calendar, Poster, Flyer, Bill/Invoice Book, PVC Banner, Cloth Banner, Sticker, Shopping Bag, Packaging Box, Carton Box, ID Card + Lanyard, Visiting/Business Card
+- **"What we print" catalog** — the full range grouped (paper products, large format, packaging, corporate & ID); tap any item to price it instantly
+- **Real banner rates** — PVC banner ৳17/sq ft, cloth banner ৳10/sq ft by default (rates vary a little with demand, and the effective per-sq-ft price after bulk discount is shown in the estimate)
+- **Paper variants** — Offset/Plain, Art Paper, Glossy, Art Card, Solid/Board, plus GSM thickness (80–300) affecting the price
+- **CMYK colour costing** — 1, 2, 3 or 4 colours (full CMYK), each priced differently, with the ink dots visualised
+- **Machines & process** — offset/commercial, digital and laser machines explained with illustrations, and the workflow: design → plate making → press → ink mixing → printing → finishing
 - **Smart pricing engine** — per-square-foot and per-piece pricing, size scaling, material and colour multipliers
 - **Finishing & services** — lamination, binding, design service, urgent 24h delivery
 - **Automatic bulk discounts** — 5% / 10% / 15% / 20% at 200 / 500 / 1,000 / 5,000 pieces
@@ -52,7 +57,7 @@ PrintQuote BD turns my real printing experience into a product: one calculator w
 ## Run locally
 
 ```bash
-git clone https://github.com/<your-username>/printquote-bd.git
+git clone https://github.com/omayer-islam/printquote-bd.git
 cd printquote-bd
 # then simply open index.html in your browser
 # or serve it:
@@ -70,7 +75,10 @@ printquote-bd/
 │   └── app.js              # Pricing engine, state, dashboard, export
 ├── assets/
 │   ├── favicon.svg
-│   └── project-banner.svg
+│   ├── project-banner.svg
+│   ├── machine-offset.svg
+│   ├── machine-digital.svg
+│   └── machine-laser.svg
 └── docs/
     ├── FIGMA_CASE_STUDY.md # Figma screens, flow, design system
     └── PORTFOLIO_ENTRY.md  # Copy-paste text for portfolio / LinkedIn
@@ -102,8 +110,9 @@ Graphic Designer & Manager, Herar Juty Printers · Organising Secretary, UIU APP
 
 - LinkedIn: https://www.linkedin.com/in/omayer-islam
 - Figma case study: https://www.figma.com/design/4N6ZeowjyuCBHpxoplJg7R
-- Portfolio: _(add your portfolio link here)_
+- GitHub: https://github.com/omayer-islam/printquote-bd
+- Live demo: https://omayer-islam.github.io/printquote-bd/
 
 ## License
 
-MIT — free to use and adapt. Demo rates are estimates only; confirm final prices with your print shop.
+MIT — free to use and adapt. Demo rates are estimates only and vary with demand, paper and quantity; confirm final prices with your print shop.

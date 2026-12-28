@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Commercial offset printing machine">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1224"/><stop offset="1" stop-color="#141038"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24304f"/><stop offset="1" stop-color="#131c33"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38e1c6"/><stop offset="1" stop-color="#7c6cff"/></linearGradient>
+</defs>
+<rect width="600" height="400" fill="url(#bg)"/>
+<circle cx="520" cy="60" r="120" fill="#38e1c6" opacity="0.08"/>
+<circle cx="70" cy="350" r="110" fill="#7c6cff" opacity="0.10"/>
+
+<!-- paper stack in -->
+<g><rect x="36" y="238" width="120" height="10" rx="3" fill="#eef2ff"/><rect x="42" y="250" width="120" height="8" rx="3" fill="#c9d4f2"/><rect x="36" y="260" width="120" height="8" rx="3" fill="#9aa7c7"/><path d="M150 240 Q210 200 258 208" stroke="#eef2ff" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<!-- machine body -->
+<rect x="230" y="120" width="300" height="190" rx="22" fill="url(#body)" stroke="#38e1c6" stroke-opacity="0.45" stroke-width="2"/>
+<rect x="230" y="120" width="300" height="34" rx="17" fill="url(#acc)" opacity="0.9"/>
+<text x="380" y="143" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#04120e">OFFSET PRESS</text>
+<!-- rollers -->
+<circle cx="310" cy="215" r="42" fill="#1b2745" stroke="#38e1c6" stroke-width="3"/>
+<circle cx="310" cy="215" r="15" fill="#38e1c6"/>
+<circle cx="405" cy="215" r="42" fill="#1b2745" stroke="#7c6cff" stroke-width="3"/>
+<circle cx="405" cy="215" r="15" fill="#7c6cff"/>
+<circle cx="357" cy="272" r="30" fill="#1b2745" stroke="#e4007c" stroke-width="3"/>
+<circle cx="357" cy="272" r="10" fill="#e4007c"/>
+<!-- ink trays -->
+<rect x="262" y="168" width="42" height="12" rx="6" fill="#00a9ce"/><rect x="312" y="168" width="42" height="12" rx="6" fill="#e4007c"/><rect x="362" y="168" width="42" height="12" rx="6" fill="#f2c200"/><rect x="412" y="168" width="42" height="12" rx="6" fill="#eef2ff"/>
+<!-- printed sheet out -->
+<g transform="rotate(-8 520 300)"><rect x="468" y="252" width="104" height="92" rx="6" fill="#eef2ff"/><rect x="482" y="268" width="76" height="34" rx="4" fill="url(#acc)"/><rect x="482" y="312" width="60" height="7" rx="3" fill="#9aa7c7"/><rect x="482" y="325" width="44" height="7" rx="3" fill="#c9d4f2"/></g>
+<rect x="230" y="310" width="300" height="14" rx="7" fill="#0d1528"/>
+<text x="52" y="92" font-family="Arial" font-size="26" font-weight="bold" fill="#eef2ff">Commercial</text>
+<text x="52" y="124" font-family="Arial" font-size="26" font-weight="bold" fill="#38e1c6">Offset Machine</text>
+<text x="52" y="152" font-family="Arial" font-size="14" fill="#9aa7c7">Plate → ink → paper, at speed</text>
+<circle cx="470" cy="352" r="11" fill="#00a9ce"/><text x="470" y="357" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#fff">C</text><circle cx="498" cy="352" r="11" fill="#e4007c"/><text x="498" y="357" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#fff">M</text><circle cx="526" cy="352" r="11" fill="#f2c200"/><text x="526" y="357" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#231f00">Y</text><circle cx="554" cy="352" r="11" fill="#17181c"/><text x="554" y="357" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#fff">K</text></svg>

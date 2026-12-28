@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Digital printing machine">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1224"/><stop offset="1" stop-color="#141038"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24304f"/><stop offset="1" stop-color="#131c33"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38e1c6"/><stop offset="1" stop-color="#7c6cff"/></linearGradient>
+</defs>
+<rect width="600" height="400" fill="url(#bg)"/>
+<circle cx="520" cy="60" r="120" fill="#38e1c6" opacity="0.08"/>
+<circle cx="70" cy="350" r="110" fill="#7c6cff" opacity="0.10"/>
+
+<rect x="120" y="150" width="360" height="150" rx="24" fill="url(#body)" stroke="#38e1c6" stroke-opacity="0.45" stroke-width="2"/>
+<rect x="120" y="150" width="360" height="36" rx="18" fill="url(#acc)"/>
+<text x="300" y="174" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#04120e">DIGITAL PRINT</text>
+<!-- paper in top -->
+<g transform="rotate(4 300 110)"><rect x="232" y="52" width="136" height="104" rx="6" fill="#eef2ff"/><rect x="248" y="70" width="104" height="40" rx="4" fill="url(#acc)"/><rect x="248" y="120" width="80" height="8" rx="4" fill="#9aa7c7"/><rect x="248" y="134" width="56" height="8" rx="4" fill="#c9d4f2"/></g>
+<!-- control panel -->
+<rect x="392" y="202" width="64" height="46" rx="8" fill="#0d1528" stroke="#38e1c6"/>
+<rect x="400" y="210" width="48" height="18" rx="4" fill="#38e1c6" opacity="0.85"/>
+<circle cx="408" cy="240" r="5" fill="#5eeaa0"/><circle cx="426" cy="240" r="5" fill="#f2c200"/><circle cx="444" cy="240" r="5" fill="#ff6b81"/>
+<!-- output tray + sheet -->
+<path d="M170 300 L430 300 L462 344 L138 344 Z" fill="#1b2745" stroke="#7c6cff" stroke-width="2"/>
+<g transform="rotate(-3 300 318)"><rect x="216" y="286" width="168" height="52" rx="5" fill="#eef2ff"/><rect x="232" y="298" width="80" height="12" rx="3" fill="url(#acc)"/><rect x="232" y="316" width="120" height="7" rx="3" fill="#9aa7c7"/></g>
+<rect x="150" y="216" width="200" height="12" rx="6" fill="#0d1528"/>
+<rect x="150" y="240" width="14" height="34" rx="4" fill="#00a9ce"/><rect x="172" y="240" width="14" height="34" rx="4" fill="#e4007c"/><rect x="194" y="240" width="14" height="34" rx="4" fill="#f2c200"/><rect x="216" y="240" width="14" height="34" rx="4" fill="#eef2ff"/>
+<text x="52" y="92" font-family="Arial" font-size="26" font-weight="bold" fill="#eef2ff">Digital</text>
+<text x="52" y="124" font-family="Arial" font-size="26" font-weight="bold" fill="#38e1c6">Printing Machine</text>
+<text x="400" y="92" font-family="Arial" font-size="14" fill="#9aa7c7">File → print, no plate</text>
+<circle cx="470" cy="352" r="11" fill="#00a9ce"/><text x="470" y="357" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#fff">C</text><circle cx="498" cy="352" r="11" fill="#e4007c"/><text x="498" y="357" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#fff">M</text><circle cx="526" cy="352" r="11" fill="#f2c200"/><text x="526" y="357" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#231f00">Y</text><circle cx="554" cy="352" r="11" fill="#17181c"/><text x="554" y="357" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#fff">K</text></svg>
