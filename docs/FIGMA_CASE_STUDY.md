@@ -1,0 +1,137 @@
+# PrintQuote BD — Figma UI/UX Case Study
+
+**Project:** Smart Printing Cost Estimator & Order Manager
+**Designer:** Omayer Islam (Graphic Designer & Manager, Herar Juty Printers · CSE, UIU)
+**Tools:** Figma, HTML, CSS, JavaScript
+**Platform:** Responsive web (desktop + mobile)
+
+---
+
+## 1. Problem
+
+In Bangladeshi print shops, quotations are usually calculated by hand or from memory.
+This creates three problems:
+
+1. **Slow** — every quote takes minutes of manual maths (size × rate × quantity + finishing).
+2. **Inconsistent** — different staff members quote different prices for the same job.
+3. **Untracked** — once a client leaves, nobody knows which quotes were sent, approved or delivered.
+
+## 2. Target users
+
+- **Print-shop staff / managers** who quote dozens of jobs a day
+- **Corporate & event clients** (forums, clubs, brands) ordering ID cards, banners, calendars and packaging in bulk
+- **Walk-in customers** who want a clear price before committing
+
+## 3. User flow
+
+```text
+Home / Hero
+   │
+   ▼
+Choose product ──► Set size & quantity ──► Material, colour, finishing
+   │                                              │
+   │                                              ▼
+   │                                      Live estimate + preview
+   │                                              │
+   └────────────── Save quotation ◄───────────────┘
+                          │
+              ┌───────────┼────────────┐
+              ▼           ▼            ▼
+         Copy summary  Print/PDF   Track in pipeline
+                                  Draft → Sent → Approved
+                                  → In Production → Delivered
+```
+
+## 4. Figma file structure (pages)
+
+| Page | Contents |
+|---|---|
+| `01 Cover` | Project title, banner, author, one-line pitch |
+| `02 Problem & Users` | Problem statement, target users, goals |
+| `03 User Flow` | Flow diagram (above) |
+| `04 Wireframes` | Low-fi grey-box layout: calculator, summary, dashboard, list, mobile |
+| `05 Design System` | Colours, typography, buttons, inputs, cards, badges, spacing |
+| `06 Hi-Fi Desktop` | 1440px frames: Hero, Calculator + Live Estimate, Dashboard, Saved Quotations |
+| `07 Hi-Fi Mobile` | 390px frames: stacked calculator, sticky total, quote cards |
+| `08 Prototype` | Clickable flow: product → estimate → save → pipeline |
+| `09 Case Study` | Before/after, decisions, what I learned, roadmap |
+
+## 5. Design system
+
+### Colours
+| Token | Hex | Use |
+|---|---|---|
+| Background | `#070B14` | Page background |
+| Surface | `rgba(255,255,255,0.045)` | Glass cards |
+| Border | `rgba(255,255,255,0.12)` | Card / input borders |
+| Text | `#EEF2FF` | Primary text |
+| Muted | `#9AA7C7` | Secondary text |
+| Accent | `#38E1C6` | Primary actions, totals, glow |
+| Accent 2 | `#7C6CFF` | Gradient partner |
+| Danger | `#FF6B81` | Delete actions |
+
+Gradient: `linear-gradient(135deg, #38E1C6, #7C6CFF)` — used for logo, primary button, preview mock and headline accent.
+
+### Typography
+- Font: Segoe UI / Inter-style system sans
+- H1: 64px bold, tight leading · H2: 20px · Body: 16px · Small/meta: 14px muted
+- Eyebrow labels: 12px, uppercase, 0.22em letter-spacing, accent colour
+
+### Components
+- **Button / Primary** — gradient pill, dark text, soft glow shadow
+- **Button / Ghost** — glass pill, 1px border
+- **Input / Select / Textarea** — dark fill, 12px radius, accent focus ring
+- **Card** — glass surface, 18px radius, 26px padding
+- **Stat card** — big accent number + muted label
+- **Status badge** — teal tint pill (Draft / Sent / Approved / In Production / Delivered)
+- **Quote card** — client, meta line, amount, status dropdown, delete
+- **Preview mock** — gradient rectangle that scales with the chosen print size
+
+### Spacing & layout
+- Max content width 1180px, 22px gutters, 8px spacing scale
+- Calculator grid: form 1.15fr / summary 0.85fr, summary sticky on desktop
+- Breakpoints: 880px (single column), 560px (stacked fields)
+
+## 6. Key design decisions
+
+1. **Live estimate, always visible** — price updates on every keystroke; the summary card sticks while scrolling so the total is never lost.
+2. **Proportional preview** — customers understand size visually, not just as numbers.
+3. **Bulk discount is automatic and shown** — builds trust; clients see exactly why 1,000 pieces cost less per piece.
+4. **Pipeline, not just a list** — status stages mirror how a real print shop works.
+5. **Dark glass + glow** — matches my portfolio identity and makes the product feel premium for corporate clients.
+
+## 7. Outcome
+
+- A working product, not only a design: the Figma screens are implemented 1:1 in HTML/CSS/JS
+- Quotations that took minutes by hand now take seconds, with a printable, shareable summary
+- Ready to deploy free on GitHub Pages and to extend (Bengali toggle, WhatsApp share, shop rate cards)
+
+## 8. What I learned
+
+- Designing from a real workplace problem produces stronger UX decisions than copying a template
+- Pricing logic is a design problem too: what to show, what to automate, and how to explain discounts
+- A small design system (tokens + 8 components) keeps a whole product consistent
+
+
+## 9. Version 2 — more features
+
+Added after the first release, in both the Figma file (page `02 Hi-Fi Desktop`, frame **New Features — v2**) and the working web app:
+
+- **Shop rate card** — every product rate is editable and saved per shop
+- **WhatsApp share** — quotation sent straight to the client's WhatsApp
+- **Advance & due** — advance percentage, advance payable, due on delivery
+- **Delivery options & date** — pickup / inside Dhaka / outside Dhaka / courier, with an Overdue badge
+- **Pipeline chart** — quotation value by stage
+- **Duplicate & reload** — copy a quote or load it back into the calculator
+
+
+## 10. Version 3 — business tools
+
+Added in both the Figma file (page `02 Hi-Fi Desktop`, frame **New Features — v3**) and the web app:
+
+- **Payment tracker** — payments per order, paid/remaining, "Paid in full" badge
+- **Customer directory** — auto-built from quotations, one-tap reuse for repeat clients
+- **Monthly revenue chart** — last 6 months (approved, in production, delivered)
+- **Backup & restore** — JSON export/import of quotations and rate card
+- **Extra discount** — manual % on top of automatic bulk discount
+- **Light / dark mode** — persisted theme toggle

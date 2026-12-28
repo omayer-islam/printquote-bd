@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrintQuote BD — Smart Printing Cost Estimator &amp; Order Manager</title>
+  <meta name="description" content="A smart printing cost estimator and quotation manager for print shops in Bangladesh. Built by Omayer Islam." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">PQ</span>
+      <span>PrintQuote <strong>BD</strong></span>
+    </a>
+    <nav class="nav">
+      <a href="#calculator">Calculator</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#quotes">Quotations</a>
+      <a href="#rates">Rate Card</a>
+    </nav>
+    <button class="btn btn-ghost" id="themeBtn" type="button">Light mode</button>
+    <button class="btn btn-ghost" id="exportCsvBtn" type="button">Export CSV</button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Printing &nbsp;•&nbsp; Packaging &nbsp;•&nbsp; Brand Design</p>
+      <h1>Print cost, calculated<br />in <span class="accent">seconds.</span></h1>
+      <p class="hero-sub">
+        Posters, banners, ID cards, calendars, packaging and more — pick a product,
+        set size and quantity, and get a professional quotation you can save,
+        track and print for your client.
+      </p>
+      <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section id="calculator" class="layout">
+      <form class="card" id="quoteForm" autocomplete="off">
+        <h2>1. Build your quotation</h2>
+
+        <label>
+          Product
+          <select id="product"></select>
+        </label>
+        <p class="hint" id="productHint"></p>
+
+        <div class="grid-2">
+          <label>
+            Size preset
+            <select id="sizePreset"></select>
+          </label>
+          <label>
+            Quantity
+            <input id="quantity" type="number" min="1" step="1" value="100" required />
+          </label>
+        </div>
+
+        <div class="grid-2" id="customSize">
+          <label>
+            Width (inch)
+            <input id="width" type="number" min="0.5" step="0.5" value="12" />
+          </label>
+          <label>
+            Height (inch)
+            <input id="height" type="number" min="0.5" step="0.5" value="18" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            Material / paper
+            <select id="material">
+              <option value="1">Standard (included)</option>
+              <option value="1.25">Premium paper / board (+25%)</option>
+              <option value="1.5">Waterproof / PVC (+50%)</option>
+              <option value="0.85">Economy (-15%)</option>
+            </select>
+          </label>
+          <label>
+            Colour
+            <select id="colour">
+              <option value="1">Full colour (CMYK)</option>
+              <option value="0.6">Black &amp; white (-40%)</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>Finishing &amp; services</legend>
+          <label class="check"><input type="checkbox" id="lamination" /> Lamination (+৳8 / piece)</label>
+          <label class="check"><input type="checkbox" id="binding" /> Binding / stitching (+৳25 / piece)</label>
+          <label class="check"><input type="checkbox" id="designService" /> Design service (+৳500 flat)</label>
+          <label class="check"><input type="checkbox" id="urgent" /> Urgent delivery, 24h (+25%)</label>
+        </fieldset>
+
+        <div class="grid-2">
+          <label>
+            Client name
+            <input id="clientName" type="text" placeholder="e.g. UIU APP Forum" />
+          </label>
+          <label>
+            Client phone (optional)
+            <input id="clientPhone" type="tel" placeholder="01XXXXXXXXX" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            Delivery
+            <select id="delivery">
+              <option value="0">Shop pickup (free)</option>
+              <option value="80">Inside Dhaka (+৳80)</option>
+              <option value="150">Outside Dhaka (+৳150)</option>
+              <option value="200">Courier (+৳200)</option>
+            </select>
+          </label>
+          <label>
+            Advance payment (%)
+            <input id="advancePct" type="number" min="0" max="100" step="5" value="50" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            Delivery date
+            <input id="deliveryDate" type="date" />
+          </label>
+          <label>
+            Extra discount (%)
+            <input id="extraDiscountPct" type="number" min="0" max="90" step="1" value="0" />
+          </label>
+        </div>
+
+        <label>
+          Notes
+          <textarea id="notes" rows="2" placeholder="Delivery date, special instructions..."></textarea>
+        </label>
+      </form>
+
+      <!-- LIVE SUMMARY -->
+      <aside class="card summary" id="summaryCard">
+        <h2>2. Live estimate</h2>
+
+        <div class="preview-wrap">
+          <div class="preview" id="preview">
+            <span id="previewName">Poster</span>
+            <small id="previewSize">12 × 18 inch</small>
+          </div>
+        </div>
+
+        <dl class="breakdown" id="breakdown"></dl>
+
+        <div class="total-row">
+          <span>Grand total</span>
+          <strong id="grandTotal">৳0</strong>
+        </div>
+        <p class="per-piece" id="perPiece"></p>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="saveBtn" type="button">Save quotation</button>
+          <button class="btn" id="copyBtn" type="button">Copy summary</button>
+          <button class="btn" id="printBtn" type="button">Print / PDF</button>
+          <button class="btn btn-whatsapp" id="whatsappBtn" type="button">Send on WhatsApp</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+      </aside>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="card">
+      <h2>Order pipeline</h2>
+      <div class="pipeline" id="pipeline"></div>
+      <h3 class="chart-title">Pipeline value by stage</h3>
+      <div class="chart" id="stageChart"></div>
+      <h3 class="chart-title">Monthly revenue — last 6 months (approved, in production &amp; delivered)</h3>
+      <div class="chart" id="monthChart"></div>
+    </section>
+
+    <!-- SAVED QUOTES -->
+    <section id="quotes" class="card">
+      <div class="quotes-head">
+        <h2>Saved quotations</h2>
+        <div class="quotes-tools">
+          <input id="search" type="search" placeholder="Search client, product, ID..." />
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option>Draft</option>
+            <option>Sent</option>
+            <option>Approved</option>
+            <option>In Production</option>
+            <option>Delivered</option>
+          </select>
+          <button class="btn" id="backupBtn" type="button">Export backup</button>
+          <label class="btn file-btn">Import backup
+            <input id="importBackup" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+      <div id="quoteList" class="quote-list"></div>
+      <p class="empty" id="emptyState" hidden>No quotations match. Build one above and hit “Save quotation”.</p>
+    </section>
+    <!-- CUSTOMERS -->
+    <section id="customers" class="card">
+      <h2>Customer directory</h2>
+      <p class="hint">Built automatically from your saved quotations. Tap “Use” to fill a repeat client's details into a new quotation.</p>
+      <div class="rate-grid" id="customerGrid"></div>
+      <p class="empty" id="customerEmpty" hidden>No customers yet — save a quotation and they will appear here.</p>
+    </section>
+
+    <!-- RATE CARD -->
+    <section id="rates" class="card">
+      <div class="quotes-head">
+        <h2>Shop rate card</h2>
+        <div class="quotes-tools">
+          <button class="btn btn-primary" id="saveRatesBtn" type="button">Save rates</button>
+          <button class="btn" id="resetRatesBtn" type="button">Reset to default</button>
+        </div>
+      </div>
+      <p class="hint">Every shop has its own prices. Edit the rate for each product — sq-ft products are priced per square foot, the rest per piece at base size. Your rates are saved in this browser and used by the calculator instantly.</p>
+      <div class="rate-grid" id="rateGrid"></div>
+      <p class="toast" id="rateToast" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>PrintQuote BD — designed &amp; built by <strong>Omayer Islam</strong> · Graphic Designer &amp; Manager, Herar Juty Printers · CSE, United International University</p>
+    <p class="muted">Demo rates for estimation only. Confirm final price with the print shop before production.</p>
+  </footer>
+
+  <!-- Print-only quotation sheet -->
+  <section id="printSheet" aria-hidden="true"></section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

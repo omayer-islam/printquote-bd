@@ -1,0 +1,109 @@
+# PrintQuote BD
+
+![PrintQuote BD banner](assets/project-banner.svg)
+
+**Smart Printing Cost Estimator & Order Manager for print shops in Bangladesh.**
+
+Designed in [Figma](https://www.figma.com/design/4N6ZeowjyuCBHpxoplJg7R) and built with vanilla HTML, CSS and JavaScript by **Omayer Islam** — Graphic Designer & Manager at Herar Juty Printers and CSE undergraduate at United International University (UIU), Dhaka.
+
+> Print cost, calculated in seconds. Pick a product, set size and quantity, and get a professional quotation you can save, track and print for your client.
+
+---
+
+## Why I built this
+
+Working in a print shop, I saw the same problem every day: quotations for posters, banners, ID cards, calendars and packaging were calculated by hand or from memory. That is slow, inconsistent between staff members, and hard to track once the client leaves.
+
+PrintQuote BD turns my real printing experience into a product: one calculator with consistent rates, bulk discounts, finishing options, and an order pipeline from **Draft → Sent → Approved → In Production → Delivered**.
+
+## Features
+
+- **10 print products** — Poster, PVC Banner, ID Card + Lanyard, Wall Calendar, Diary, Sticker, Shopping Bag, Packaging Box, Business Card, Flyer
+- **Smart pricing engine** — per-square-foot and per-piece pricing, size scaling, material and colour multipliers
+- **Finishing & services** — lamination, binding, design service, urgent 24h delivery
+- **Automatic bulk discounts** — 5% / 10% / 15% / 20% at 200 / 500 / 1,000 / 5,000 pieces
+- **Live visual preview** — the product mock scales proportionally with the size you choose
+- **Quotation management** — save quotes with client details, search, filter by status, update the pipeline
+- **Dashboard** — order counts and value per stage, active pipeline value
+- **Share-ready output** — copy a text summary, print / save as PDF, export all quotes to CSV
+- **Shop rate card** — edit every product's rate; saved per shop in the browser and used instantly
+- **Advance & due** — set an advance percentage; advance payable and due on delivery are shown everywhere
+- **Delivery options** — shop pickup, inside Dhaka, outside Dhaka, courier, with delivery date and **Overdue** badge
+- **WhatsApp share** — send the quotation straight to the client's WhatsApp
+- **Pipeline chart** — quotation value by stage, at a glance
+- **Duplicate & reload** — copy any quote, or load it back into the calculator to edit
+- **Payment tracker** — record payments per order; paid, remaining and "Paid in full" at a glance
+- **Customer directory** — repeat clients auto-listed from quotations; one tap fills a new quote
+- **Monthly revenue chart** — last 6 months, approved to delivered
+- **Backup & restore** — export all quotations + rate card as JSON, import on any device
+- **Extra discount** — special discount % on top of the automatic bulk discount
+- **Light / dark mode** — theme toggle, remembered between visits
+- **No backend, no build step** — data lives in `localStorage`; deploy free on GitHub Pages
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| UI/UX design | Figma (user flow, wireframes, design system, interactive prototype) |
+| Frontend | HTML5, CSS3 (glassmorphism, responsive grid), Vanilla JavaScript (ES6+) |
+| Storage | Browser `localStorage` |
+| Deployment | GitHub Pages / Vercel |
+
+## Run locally
+
+```bash
+git clone https://github.com/<your-username>/printquote-bd.git
+cd printquote-bd
+# then simply open index.html in your browser
+# or serve it:
+npx serve .
+```
+
+## Project structure
+
+```text
+printquote-bd/
+├── index.html              # Page structure
+├── css/
+│   └── style.css           # Design system + responsive + print styles
+├── js/
+│   └── app.js              # Pricing engine, state, dashboard, export
+├── assets/
+│   ├── favicon.svg
+│   └── project-banner.svg
+└── docs/
+    ├── FIGMA_CASE_STUDY.md # Figma screens, flow, design system
+    └── PORTFOLIO_ENTRY.md  # Copy-paste text for portfolio / LinkedIn
+```
+
+## Design process (Figma)
+
+1. **Problem & users** — print-shop staff and customers who need a fast, trustworthy quote
+2. **User flow** — Choose product → Set size & quantity → Add finishing → See estimate → Save / share → Track order
+3. **Wireframes** — low-fidelity layout for calculator, summary, dashboard and quote list
+4. **Design system** — dark glass UI, teal-to-violet gradient, 18px radius cards, pill buttons
+5. **Hi-fi screens + prototype** — desktop and mobile frames with a clickable flow
+6. **Build** — the Figma design implemented 1:1 in HTML/CSS/JS
+
+Full detail: [`docs/FIGMA_CASE_STUDY.md`](docs/FIGMA_CASE_STUDY.md)
+
+## Roadmap
+
+- [ ] Bengali / English language toggle
+- [x] Editable rate card per shop
+- [x] WhatsApp share for quotations
+- [ ] Customer-facing order tracking page
+- [ ] Backend with accounts for multiple shops
+
+## Author
+
+**Omayer Islam** — Dhaka, Bangladesh
+Graphic Designer & Manager, Herar Juty Printers · Organising Secretary, UIU APP Forum · CSE, United International University
+
+- LinkedIn: https://www.linkedin.com/in/omayer-islam
+- Figma case study: https://www.figma.com/design/4N6ZeowjyuCBHpxoplJg7R
+- Portfolio: _(add your portfolio link here)_
+
+## License
+
+MIT — free to use and adapt. Demo rates are estimates only; confirm final prices with your print shop.
