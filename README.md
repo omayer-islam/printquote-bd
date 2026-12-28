@@ -96,6 +96,10 @@ printquote-bd/
 
 Full detail: [`docs/FIGMA_CASE_STUDY.md`](docs/FIGMA_CASE_STUDY.md)
 
+## Version 6 — separate pages, fresh landing
+
+The one-page layout became a proper multi-page app (hash routing, back-button friendly): **Home / What We Print** (animated hero, CTAs, catalog, contact card), **Size Guide**, **Calculator**, **Machines & Process**, **Dashboard** (pipeline, charts, customers), **Quotations**, and **Rate Card & Settings** (rates, shop contact number, backup/restore). A clear notice — দাম পরিবর্তনশীল (price varies with paper, ink/colour, labour, quantity and delivery; confirm with the shop before ordering) — now appears on the landing page, calculator, estimate, and in copied/WhatsApp/printed quotations. All saved quotations, rates and settings carry over unchanged.
+
 ## Roadmap
 
 - [ ] Bengali / English language toggle

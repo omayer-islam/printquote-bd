@@ -31,6 +31,7 @@ At Herar Juty Printers, quotations for posters, banners, ID cards, calendars and
 So I designed and built **PrintQuote BD**: a smart printing cost estimator and order manager.
 
 ✅ Instant pricing for 15 print products
+✅ Clean multi-page app — Home, Size Guide, Calculator, Machines, Dashboard, Quotations, Rate Card
 ✅ Size guide — ID card, poster, handbill, banner, X banner & festoon sizes in inches + cm
 ✅ Automatic bulk discounts + finishing options
 ✅ Live size preview and print-ready quotation
@@ -46,4 +47,4 @@ Figma: https://www.figma.com/design/4N6ZeowjyuCBHpxoplJg7R
 
 ## CV line
 
-**PrintQuote BD (Figma, HTML, CSS, JavaScript)** — Designed and built a smart printing cost estimator and order-management web app for Bangladeshi print shops, with a 15-product pricing engine (paper/GSM variants, CMYK colour costing, real banner rates), a customer size guide (inches + cm, demo shapes, banner sq-ft price helper), bulk-discount logic, quotation tracking pipeline, and CSV/PDF export. Deployed on GitHub Pages.
+**PrintQuote BD (Figma, HTML, CSS, JavaScript)** — Designed and built a smart printing cost estimator and order-management web app for Bangladeshi print shops, with a 15-product pricing engine (paper/GSM variants, CMYK colour costing, real banner rates), a customer size guide (inches + cm, demo shapes, banner sq-ft price helper), multi-page hash-routed navigation with an animated landing page, bulk-discount logic, quotation tracking pipeline, and CSV/PDF export. Deployed on GitHub Pages.

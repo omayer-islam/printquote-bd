@@ -90,6 +90,12 @@ let customRates = (() => {
   try { return JSON.parse(localStorage.getItem(RATES_KEY)) || {}; }
   catch (e) { return {}; }
 })();
+const CONTACT_KEY = "printquote-bd-contact-v1";
+const PRICE_NOTICE = "দাম পরিবর্তনশীল — কাগজ, রং/কালি, লেবার, পরিমাণ ও ডেলিভারির উপর নির্ভর করে final price বদলাতে পারে। Order এর আগে shop থেকে confirm করে নিন।";
+let shopContact = (() => {
+  try { return JSON.parse(localStorage.getItem(CONTACT_KEY)) || {}; }
+  catch (e) { return {}; }
+})();
 const rateFor = (product) =>
   Number(customRates[product.id]) > 0 ? Number(customRates[product.id]) : product.rate;
 
@@ -466,6 +472,8 @@ function summaryText() {
     `Advance (${input.advancePct}%): ${bdt(result.advance)} · Due on delivery: ${bdt(result.due)}`,
     ...($("deliveryDate").value ? [`Delivery date: ${$("deliveryDate").value}`] : []),
     "Prepared by Omayer Islam · Herar Juty Printers",
+    ...(shopContact.phone ? [`Contact: ${shopContact.name ? shopContact.name + " · " : ""}${shopContact.phone}`] : []),
+    `Note: ${PRICE_NOTICE}`,
   ].join("\n");
 }
 
@@ -498,7 +506,8 @@ function printQuote() {
       ${$("deliveryDate").value ? `<tr><th>Delivery date</th><td>${escapeHtml($("deliveryDate").value)}</td></tr>` : ""}
     </table>
     <p class="grand">Grand total: ${bdt(result.total)}</p>
-    <p>Demo estimate. Final price to be confirmed before production.</p>`;
+    <p>⚠️ ${PRICE_NOTICE}</p>
+    ${shopContact.phone ? `<p>Contact: ${escapeHtml(shopContact.name || "Shop")} · ${escapeHtml(shopContact.phone)}</p>` : ""}`;
   window.print();
 }
 
@@ -555,7 +564,7 @@ function loadQuote(item) {
   $("deliveryDate").value = item.deliveryDate || "";
   $("notes").value = item.notes || "";
   renderEstimate();
-  document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+  goToPage("calculator");
   toast(`Loaded ${item.id} into the calculator.`);
 }
 
@@ -652,7 +661,7 @@ function renderCustomers() {
 /* ---------- Backup & restore ---------- */
 function exportBackup() {
   const data = { app: "PrintQuote BD", version: 4, exportedAt: new Date().toISOString(),
-                 quotes, customRates };
+                 quotes, customRates, shopContact };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -669,6 +678,9 @@ function importBackup(file) {
     if (!Array.isArray(data.quotes)) throw new Error("Invalid backup");
     quotes = data.quotes;
     customRates = data.customRates || {};
+    if (data.shopContact) { shopContact = data.shopContact;
+      try { localStorage.setItem(CONTACT_KEY, JSON.stringify(shopContact)); } catch (e) {}
+      renderContact(); }
     persist();
     try { localStorage.setItem(RATES_KEY, JSON.stringify(customRates)); } catch (e) {}
     renderRates();
@@ -692,7 +704,7 @@ document.querySelectorAll("[data-product]").forEach((chip) =>
     $("product").value = chip.dataset.product;
     fillSizes();
     renderEstimate();
-    document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+    goToPage("calculator");
     toast(`${currentProduct().name} selected — set size and quantity for your price.`);
   }));
 $("sizePreset").addEventListener("change", () => { applyPreset(); renderEstimate(); });
@@ -715,7 +727,7 @@ $("customerGrid").addEventListener("click", (e) => {
   if (!c) return;
   $("clientName").value = c.client === "Walk-in client" ? "" : c.client;
   $("clientPhone").value = c.phone;
-  document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+  goToPage("calculator");
   toast(`Client filled: ${c.client}`);
 });
 $("search").addEventListener("input", renderQuotes);
@@ -751,6 +763,63 @@ fillProducts();
 renderRates();
 persist(); // saves demo data on first visit
 renderAll();
+
+
+/* ---------- v6: page navigation (hash routing) ---------- */
+const PAGES = ["home", "size-guide", "calculator", "machines", "dashboard", "quotations", "rate-card"];
+function pageFromHash() {
+  const h = (location.hash || "").replace(/^#\/?/, "");
+  return PAGES.includes(h) ? h : "home";
+}
+function showPage(page) {
+  document.querySelectorAll("[data-page]").forEach((el) =>
+    el.classList.toggle("active", el.dataset.page === page));
+  document.querySelectorAll("[data-page-link]").forEach((a) => {
+    const on = a.dataset.pageLink === page;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+function goToPage(page) {
+  if (pageFromHash() === page) showPage(page);
+  else location.hash = "#/" + page;
+}
+window.addEventListener("hashchange", () => showPage(pageFromHash()));
+showPage(pageFromHash());
+
+/* ---------- v6: shop contact settings ---------- */
+function renderContact() {
+  const name = (shopContact.name || "").trim();
+  const phone = (shopContact.phone || "").trim();
+  $("shopNameInput").value = name;
+  $("shopPhoneInput").value = phone;
+  const wa = $("contactWhatsApp");
+  if (phone) {
+    const digits = phone.replace(/\D/g, "");
+    const intl = digits.startsWith("0") ? "880" + digits.slice(1) : digits;
+    wa.href = "https://wa.me/" + intl;
+    wa.hidden = false;
+    $("contactLine").textContent =
+      `${name || "Herar Juty Printers"} · ${phone} — order ba price niye WhatsApp-e message korun.`;
+    const ec = $("estimateContact");
+    ec.textContent = `Contact: ${name || "Shop"} · ${phone}`;
+    ec.hidden = false;
+  } else {
+    wa.hidden = true;
+    $("contactLine").textContent = "Order ba price niye kotha bolte chaile message korun.";
+    $("estimateContact").hidden = true;
+  }
+}
+$("saveContactBtn").addEventListener("click", () => {
+  shopContact = { name: $("shopNameInput").value.trim(), phone: $("shopPhoneInput").value.trim() };
+  try { localStorage.setItem(CONTACT_KEY, JSON.stringify(shopContact)); } catch (e) {}
+  renderContact();
+  $("contactToast").textContent = shopContact.phone
+    ? "Contact saved — Home page ar quotation summary te dekhabe."
+    : "Contact cleared.";
+});
+renderContact();
 
 /* ---------- v5: size guide banner helper ---------- */
 (function initSizeGuide() {
