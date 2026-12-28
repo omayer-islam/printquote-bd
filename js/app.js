@@ -751,3 +751,31 @@ fillProducts();
 renderRates();
 persist(); // saves demo data on first visit
 renderAll();
+
+/* ---------- v5: size guide banner helper ---------- */
+(function initSizeGuide() {
+  const wInput = document.getElementById("sgWidth");
+  const hInput = document.getElementById("sgHeight");
+  const result = document.getElementById("sgResult");
+  if (!wInput || !hInput || !result) return;
+  const taka = (n) => "৳" + Math.round(n).toLocaleString("en-IN");
+  function render(name) {
+    const w = parseFloat(wInput.value), h = parseFloat(hInput.value);
+    if (!(w > 0) || !(h > 0)) { result.textContent = "Width ar height din (feet-e) — sq ft ar dam ekhane dekhabe."; return; }
+    const sqft = w * h;
+    const label = name ? name + ": " : "";
+    result.textContent = `${label}${w} × ${h} ft = ${sqft.toLocaleString("en-IN")} sq ft · PVC banner ≈ ${taka(sqft * 17)} (৳17/sq ft) · Cloth banner ≈ ${taka(sqft * 10)} (৳10/sq ft)`;
+  }
+  document.querySelectorAll("[data-sg-w]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-sg-w].active").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      wInput.value = btn.dataset.sgW;
+      hInput.value = btn.dataset.sgH;
+      render(btn.dataset.sgName);
+      document.getElementById("bannerHelper").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+  [wInput, hInput].forEach((el) => el.addEventListener("input", () => render()));
+  render("7 × 4 ft banner");
+})();

@@ -418,3 +418,38 @@ button.chip:hover { border-color: var(--accent); color: var(--accent); }
 }
 @media (max-width: 560px) { .process li::after { display: none; } }
 :root[data-theme="light"] .process li { background: rgba(255,255,255,0.85); }
+
+/* ---------- v5: size guide ---------- */
+.size-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.size-cat { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.size-cat h3 { margin: 0 0 4px; font-size: 1.05rem; color: var(--accent); }
+.size-sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 14px; }
+.size-row {
+  display: flex; align-items: center; gap: 16px; width: 100%;
+  padding: 10px 8px; border-top: 1px solid rgba(255,255,255,0.07); text-align: left;
+}
+.size-row-btn { background: none; border-left: none; border-right: none; border-bottom: none; color: var(--text); font: inherit; cursor: pointer; border-radius: 10px; }
+.size-row-btn:hover, .size-row-btn.active { background: rgba(56,225,198,0.1); }
+.size-demo-wrap { flex: 0 0 112px; display: grid; place-items: center; min-height: 56px; }
+.size-demo {
+  display: block; border-radius: 4px;
+  background: linear-gradient(150deg, rgba(56,225,198,0.85), rgba(124,108,255,0.85));
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow: 0 6px 18px rgba(56,225,198,0.25);
+}
+.size-info { display: grid; gap: 1px; }
+.size-info b { font-size: 0.95rem; }
+.size-dims { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+.size-price { color: var(--text); font-weight: 600; font-size: 0.88rem; }
+.size-info small { color: var(--muted); }
+.size-helper { margin-top: 20px; border: 1px dashed rgba(56,225,198,0.45); border-radius: 14px; padding: 18px; }
+.size-helper h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.size-helper-inputs { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.size-helper-inputs label { margin-bottom: 0; }
+.size-helper-inputs input { width: 130px; }
+.size-x { font-weight: 800; color: var(--muted); padding-bottom: 12px; }
+.size-result { font-size: 1.05rem; font-weight: 700; color: var(--accent); margin: 14px 0 0; min-height: 1.4em; }
+.size-note { margin-top: 16px; }
+:root[data-theme="light"] .size-cat { background: rgba(255,255,255,0.85); }
+:root[data-theme="light"] .size-row { border-top-color: rgba(16,24,40,0.08); }
+@media (max-width: 560px) { .size-demo-wrap { flex-basis: 84px; } .size-grid { grid-template-columns: 1fr; } }

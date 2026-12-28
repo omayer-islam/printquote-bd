@@ -1,3 +1,4 @@
+// NOTE (v5): Size Guide section added to web app 2026-12-28 — add a Size Guide card/frame alongside v4 when Figma allowance resets.
 // PrintQuote BD — Figma v4 finish script (run via use_figma on file 4N6ZeowjyuCBHpxoplJg7R)
 // Audits all pages for outdated text, fixes it, and creates the "New Features — v4" frame on page 02.
 const changes = [];

@@ -24,6 +24,7 @@ PrintQuote BD turns my real printing experience into a product: one calculator w
 - **Paper variants** — Offset/Plain, Art Paper, Glossy, Art Card, Solid/Board, plus GSM thickness (80–300) affecting the price
 - **CMYK colour costing** — 1, 2, 3 or 4 colours (full CMYK), each priced differently, with the ink dots visualised
 - **Machines & process** — offset/commercial, digital and laser machines explained with illustrations, and the workflow: design → plate making → press → ink mixing → printing → finishing
+- **Size guide** — common sizes with demo shapes in inches + centimetres: ID cards (standard CR80 3.375 × 2.125 in / 8.56 × 5.4 cm, event badge, ID-2, visiting card), posters & wall posters (A4–A1, 18 × 24 in), handbills (A6/A5/DL/A4), PVC & cloth banners (3 × 2 ft to 10 × 6 ft, sq ft + price estimate), X banners (60 × 160 cm, 2 × 5 ft, 80 × 180 cm, 3 × 6 ft) and festoons, plus a tap-to-price banner helper (width × height in feet → sq ft, PVC ৳17/sq ft, cloth ৳10/sq ft)
 - **Smart pricing engine** — per-square-foot and per-piece pricing, size scaling, material and colour multipliers
 - **Finishing & services** — lamination, binding, design service, urgent 24h delivery
 - **Automatic bulk discounts** — 5% / 10% / 15% / 20% at 200 / 500 / 1,000 / 5,000 pieces
